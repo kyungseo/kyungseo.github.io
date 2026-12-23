@@ -10,6 +10,9 @@ toc: true
 date: 2026-08-17
 edited: false
 updates:
+  - date: "2026-12-23T14:04:08+09:00"
+    kind: update
+    summary: "0.12.1에서 깨진 SVG를 성공으로 처리하던 결함을 고친 내용을 설명하고 설치·Release 링크를 갱신했습니다."
   - date: "2026-09-12T20:33:52+09:00"
     kind: update
     summary: "svg-infographic 0.12.0에서 이미 정한 preflight 선택을 다시 묻지 않는 경계를 설명하고 설치·Release 링크를 갱신했습니다."
@@ -182,17 +185,23 @@ architecture primitive를 확인할 때 제가 처음 세운 목표는 16:9 한 
 
 렌더링 계약과 canonical 결과는 바뀌지 않았습니다. 지침 변경 뒤 한국어·영어 TypePack 예시 18개와 각 예시의 receipt를 canonical 경로로 다시 생성했고, 저장소 검증과 SVG release-artifact gate를 통과했습니다. 이 기록은 새 다이어그램 유형이나 달라진 렌더링 결과를 입증하는 것이 아닙니다.
 
+## 성공으로 잘못 처리하던 경우를 고쳤다
+
+이 글의 제목과 맞지 않는 결함이 하나 있었습니다. 다이어그램에 `R&D`처럼 `&`를 그대로 쓰면 SVG 문법이 깨집니다. 그런데 `0.12.0`까지는 원본 검사가 이런 파일을 통과시켰고, 렌더링도 성공했다고 알렸습니다. PNG는 크기까지 정확했지만 그 안에는 깨진 이미지 아이콘만 있었습니다.
+
+`svg-infographic 0.12.1`부터는 원본 검사에서 멈추고, 몇 번째 줄을 어떻게 고쳐야 하는지 알려 줍니다. 닫지 않은 태그, 빠진 `xmlns`, UTF-8이 아닌 파일도 같은 방식으로 막습니다. 정상으로 보이던 SVG의 결과는 바뀌지 않습니다.
+
 ## 직접 확인하기
 
-현재 `0.12.0`의 TypePack 결과와 presentation 예시, prompt, receipt는 [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)에서 볼 수 있습니다. Gallery는 아홉 TypePack 각각의 한국어·영어 canonical example과 선택 기준, 명령 예시, 한 화면에 맞지 않는 경계를 함께 보여 줍니다.
+현재 `0.12.1`의 TypePack 결과와 presentation 예시, prompt, receipt는 [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)에서 볼 수 있습니다. Gallery는 아홉 TypePack 각각의 한국어·영어 canonical example과 선택 기준, 명령 예시, 한 화면에 맞지 않는 경계를 함께 보여 줍니다.
 
 [![한국어로 선택한 svg-infographic Gallery의 TypePack 고르기 화면. source gate와 TypePack receipt 통과 상태, 18/18 검증 결과, approval-gate·before-after·cards-kpi-grid를 비롯한 canonical example 카드가 보입니다.](./svg-infographic-rebuild-gallery-typepack.ko.jpg)](https://kyungseo.github.io/skillstead/gallery/)
 
-같은 버전을 다시 설치할 수 있도록, 아래 명령은 검증을 마친 0.12.0 버전에서 `svg-infographic` 폴더만 가져옵니다.
+같은 버전을 다시 설치할 수 있도록, 아래 명령은 검증을 마친 0.12.1 버전에서 `svg-infographic` 폴더만 가져옵니다.
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch svg-infographic/v0.12.0 \
+git clone --depth 1 --branch svg-infographic/v0.12.1 \
   https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .agents/skills
 cp -R "$install_root/skillstead/skills/svg-infographic" .agents/skills/
@@ -209,6 +218,6 @@ agent가 자연어 요청을 semantic input으로 구조화하고, TypePack과 v
 ## 관련 자료
 
 - [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)
-- [svg-infographic 0.12.0 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.12.0)
-- [한국어 README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.12.0/skills/svg-infographic/README.ko.md)
+- [svg-infographic 0.12.1 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.12.1)
+- [한국어 README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.12.1/skills/svg-infographic/README.ko.md)
 - [이전 글: 다이어그램을 그리기 전에 관계와 여백부터 정하는 이유](https://kyungseo.github.io/posts/draw-with-numbers-first/)

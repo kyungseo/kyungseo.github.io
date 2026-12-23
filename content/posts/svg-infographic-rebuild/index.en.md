@@ -12,6 +12,9 @@ translated_from: ko
 original_date: 2026-08-17
 edited: false
 updates:
+  - date: "2026-12-23T14:04:08+09:00"
+    kind: update
+    summary: "Explained the 0.12.1 fix for broken SVGs that were reported as successful and updated the installation and Release links."
   - date: "2026-09-12T20:33:52+09:00"
     kind: update
     summary: "Explained how svg-infographic 0.12.0 reuses settled preflight decisions and updated the installation and Release links."
@@ -184,17 +187,23 @@ A local background can be used as well. The current path requires a local raster
 
 The rendering contract and canonical outputs are unchanged. After the instruction update, all 18 Korean and English TypePack examples and their receipts were regenerated through the canonical path, and both repository validation and the SVG release-artifact gate passed. This does not establish a new diagram type or a different rendered result.
 
+## Fixing a failure that still counted as success
+
+One defect did not live up to this article's title. Writing `R&D` in a diagram without escaping the `&` makes the SVG malformed. Through `0.12.0`, the source check passed such a file and the render reported success. The PNG had exactly the right dimensions, but all it contained was a broken-image icon.
+
+Starting with `svg-infographic 0.12.1`, the source check stops and tells you which line to fix and how. It also stops on unclosed tags, a missing `xmlns`, and files that are not UTF-8. SVGs that already displayed correctly give the same result as before.
+
 ## See it for yourself
 
-The [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/) shows the current `0.12.0` TypePack outputs and presentation examples, together with their prompts and receipts. For each of the nine TypePacks, it includes Korean and English canonical examples, selection guidance, build commands, and the boundary where the content no longer fits on one page.
+The [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/) shows the current `0.12.1` TypePack outputs and presentation examples, together with their prompts and receipts. For each of the nine TypePacks, it includes Korean and English canonical examples, selection guidance, build commands, and the boundary where the content no longer fits on one page.
 
 [![The svg-infographic Gallery in English, showing the TypePack selection view, source and receipt gates, an 18/18 verification result, and canonical example cards including approval-gate, before-after, and cards-kpi-grid.](./svg-infographic-rebuild-gallery-typepack.en.jpg)](https://kyungseo.github.io/skillstead/gallery/)
 
-The following commands install only the `svg-infographic` folder from the verified 0.12.0 release, making it possible to install the same version again.
+The following commands install only the `svg-infographic` folder from the verified 0.12.1 release, making it possible to install the same version again.
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch svg-infographic/v0.12.0 \
+git clone --depth 1 --branch svg-infographic/v0.12.1 \
   https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .agents/skills
 cp -R "$install_root/skillstead/skills/svg-infographic" .agents/skills/
@@ -211,6 +220,6 @@ The agent turns the natural-language request into semantic input, selects a Type
 ## Related material
 
 - [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)
-- [svg-infographic 0.12.0 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.12.0)
-- [English README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.12.0/skills/svg-infographic/README.md)
+- [svg-infographic 0.12.1 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.12.1)
+- [English README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.12.1/skills/svg-infographic/README.md)
 - [Earlier article: Why Relationships and Spacing Come Before Drawing a Diagram](https://kyungseo.github.io/en/posts/draw-with-numbers-first/)
