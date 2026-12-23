@@ -8,6 +8,10 @@ summary: "저장소에 섞인 인증 정보·개인 환경 흔적·내부 정보
 toc: true
 date: 2026-08-09
 edited: false
+updates:
+  - date: "2026-12-23T11:13:41+09:00"
+    kind: update
+    summary: "0.10.0에서 추가된 묶음 승인의 조건과 범위를 설명하고, 설치 명령을 0.10.0 기준으로 갱신했습니다."
 og_image: release-authority-before-the-button.png
 draft: false
 ---
@@ -64,6 +68,8 @@ ASSESS → PREVIEW → RECHECK → APPROVAL → MUTATE → VERIFY → NEXT or ST
 
 파일 수정, 커밋, 푸시, 태그, 공개 범위, 저장소 설정, GitHub 릴리스 공개는 서로 다른 결과를 만듭니다. 그래서 이 스킬은 그것들을 하나의 “릴리스 승인”으로 묶지 않습니다.
 
+**2026-12-23 업데이트.** 0.10.0부터는 이미 공개된 저장소의 새 버전을 낼 때처럼 반복되는 릴리스라면 파일 수정, 커밋, 푸시, 태그, 새 GitHub 릴리스 공개를 한 번에 승인할 수도 있습니다. 위에서 말한 막연한 “릴리스 승인”과는 다릅니다. 스킬이 모든 단계의 순서와 정확한 내용을 목록으로 먼저 보여주고, 그 목록을 본 뒤에 한 승인만 인정합니다. 단계마다 실행 직전의 상태와 결과를 확인하며, 실패하거나 목록과 달라지면 멈추고 남은 단계의 승인은 효력을 잃습니다. 기본은 여전히 하나씩 승인하는 방식이고, 공개 범위와 설정 변경, 삭제와 정정, 저장소 스크립트 실행은 묶을 수 없습니다.
+
 특히 비공개 저장소를 공개로 바꾸는 일은 다른 변경과 별도입니다. 공개된 내용은 복제본, 포크, 캐시, 미러 등으로 남을 수 있습니다. 나중에 다시 비공개로 돌려도 이미 만들어진 사본을 회수할 수 없습니다. 자동 민감정보 검사도 “아무것도 없다”는 증명이 아닙니다. `github-release-guide`는 공개 범위를 바꾸기 직전에 이 비회수성을 다시 설명하고, 그 변경만을 위한 직접 승인을 요구합니다.
 
 공개된 태그도 비슷합니다. 이미 배포됐거나 노출 이력을 확인할 수 없는 태그는 옮기거나 지우고 다시 만들지 않습니다. 사용자가 무엇을 받았는지 알 수 없기 때문입니다. 그런 경우에는 새 태그나 후속 릴리스처럼 앞으로 고치는 방법을 검토하고, 위험한 교정은 자격 있는 사람이나 별도 전문 절차에 넘깁니다.
@@ -104,13 +110,13 @@ ASSESS → PREVIEW → RECHECK → APPROVAL → MUTATE → VERIFY → NEXT or ST
 
 ## 설치
 
-`github-release-guide`는 참고 문서까지 포함한 스킬 폴더 전체를 설치해야 합니다. 재현 가능한 설치를 위해 Skillstead 설치 안내의 고정 태그와 `skills/github-release-guide/` 폴더를 함께 사용합니다. 아래 명령은 이 글을 게시할 때 확인한 `v0.9.0`을 macOS/Linux 프로젝트에 설치합니다. 사용하는 실행 환경에 맞는 블록 하나만 선택해 실행합니다.
+`github-release-guide`는 참고 문서까지 포함한 스킬 폴더 전체를 설치해야 합니다. 재현 가능한 설치를 위해 Skillstead 설치 안내의 고정 태그와 `skills/github-release-guide/` 폴더를 함께 사용합니다. 아래 명령은 이번 업데이트에서 확인한 `v0.10.0`을 macOS/Linux 프로젝트에 설치합니다. 사용하는 실행 환경에 맞는 블록 하나만 선택해 실행합니다.
 
 Claude Code 프로젝트:
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch github-release-guide/v0.9.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .claude/skills
 cp -R "$install_root/skillstead/skills/github-release-guide" .claude/skills/
 ```
@@ -119,7 +125,7 @@ Codex 프로젝트:
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch github-release-guide/v0.9.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .agents/skills
 cp -R "$install_root/skillstead/skills/github-release-guide" .agents/skills/
 ```

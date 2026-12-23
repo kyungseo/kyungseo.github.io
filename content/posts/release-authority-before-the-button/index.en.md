@@ -10,6 +10,10 @@ date: 2026-08-09
 translated_from: ko
 original_date: 2026-08-09
 edited: false
+updates:
+  - date: "2026-12-23T11:13:41+09:00"
+    kind: update
+    summary: "Explained the conditions and limits of the release batch added in 0.10.0 and updated the installation commands to 0.10.0."
 og_image: release-authority-before-the-button.en.png
 draft: false
 ---
@@ -66,6 +70,8 @@ This can look slower than executing a release plan in one shot. It also makes pa
 
 Editing files, committing, pushing, creating a tag, changing repository visibility, changing settings, and publishing a GitHub Release have different consequences. The skill does not collapse them into one generic “release approval.”
 
+**Update, 2026-12-23.** Starting with 0.10.0, you can approve a recurring release, such as a new version of an already-public repository, in one step: file changes, commit, push, tag, and a new GitHub Release. This is not the generic “release approval” described above. The skill first lists every step in order with its exact content, and only an approval given after that list counts. It still checks the state before each step and the result after it. A failure or any difference from the list stops the run and ends the approval for the remaining steps. Approving one change at a time stays the default, and visibility or settings changes, deletions, corrections, and repository scripts can never be part of the batch.
+
 Making a private repository public is kept separate in particular. Public content can remain in clones, forks, caches, and mirrors. Switching the repository back to private cannot recall those copies. Automated secret checks also do not prove that nothing sensitive exists. Immediately before the visibility change, `github-release-guide` restates that irreversibility and asks for direct approval of that change alone.
 
 Published tags require similar care. The skill does not move, delete, and recreate a tag that has already been distributed or whose exposure history cannot be established. There may be no way to know what users have already installed. In those cases it considers forward repairs such as a new tag or follow-up release, while risky remediation is left to qualified people or a separate specialist procedure.
@@ -106,13 +112,13 @@ When those five boundaries are clear before the release button is pressed, autom
 
 ## Installation
 
-Install the complete `github-release-guide` skill folder, including its references. For a reproducible installation, pair the pinned tag in the Skillstead installation guide with the `skills/github-release-guide/` folder. The commands below install the `v0.9.0` version verified for this article into a macOS/Linux project. Run only the block for your agent environment.
+Install the complete `github-release-guide` skill folder, including its references. For a reproducible installation, pair the pinned tag in the Skillstead installation guide with the `skills/github-release-guide/` folder. The commands below install `v0.10.0`, checked for this update, into a macOS/Linux project. Run only the block for your agent environment.
 
 Claude Code project:
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch github-release-guide/v0.9.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .claude/skills
 cp -R "$install_root/skillstead/skills/github-release-guide" .claude/skills/
 ```
@@ -121,7 +127,7 @@ Codex project:
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch github-release-guide/v0.9.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .agents/skills
 cp -R "$install_root/skillstead/skills/github-release-guide" .agents/skills/
 ```
