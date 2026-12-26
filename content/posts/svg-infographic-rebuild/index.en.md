@@ -12,6 +12,9 @@ translated_from: ko
 original_date: 2026-08-17
 edited: false
 updates:
+  - date: "2026-12-26T18:13:58+09:00"
+    kind: update
+    summary: "Explained the new drawing order in 0.13.0 and the conversion to PowerPoint shapes in 0.14.0, and updated the installation and Release links."
   - date: "2026-12-23T14:04:08+09:00"
     kind: update
     summary: "Explained the 0.12.1 fix for broken SVGs that were reported as successful and updated the installation and Release links."
@@ -193,17 +196,25 @@ One defect did not live up to this article's title. Writing `R&D` in a diagram w
 
 Starting with `svg-infographic 0.12.1`, the source check stops and tells you which line to fix and how. It also stops on unclosed tags, a missing `xmlns`, and files that are not UTF-8. SVGs that already displayed correctly give the same result as before.
 
+## Starting from the point, not from a type
+
+The approach described above had a weakness. When the work started from the list of TypePacks, different content often ended up as similar rows of boxes. A diagram could pass every check and still fail to show what it was meant to say.
+
+`svg-infographic 0.13.0` changes the order. "Draw a figure for this" is now enough: the agent reads the material, picks the one point the figure should make, and draws the SVG directly. It then opens the figure in a browser and looks for text outside its box, text on top of other text, and arrows that run through a label. A figure that still has one of these defects is not handed over as finished. TypePacks and receipts work as before when the same scene has to be produced repeatedly.
+
+With `0.14.0`, a finished figure can also be turned into shapes that you can edit in PowerPoint. Boxes, lines, and text boxes are created separately, and the whole figure can be copied as one group. Earlier in this article I said that editing an imported SVG in PowerPoint requires Pretendard. With this conversion, you can name a font that the computer already has, such as Malgun Gothic. If the figure contains a gradient, a pattern, or an image, the conversion stops and tells you which part caused it.
+
 ## See it for yourself
 
-The [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/) shows the current `0.12.1` TypePack outputs and presentation examples, together with their prompts and receipts. For each of the nine TypePacks, it includes Korean and English canonical examples, selection guidance, build commands, and the boundary where the content no longer fits on one page.
+The [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/) shows the current `0.14.0` TypePack outputs and presentation examples, together with their prompts and receipts. For each of the nine TypePacks, it includes Korean and English canonical examples, selection guidance, build commands, and the boundary where the content no longer fits on one page.
 
 [![The svg-infographic Gallery in English, showing the TypePack selection view, source and receipt gates, an 18/18 verification result, and canonical example cards including approval-gate, before-after, and cards-kpi-grid.](./svg-infographic-rebuild-gallery-typepack.en.jpg)](https://kyungseo.github.io/skillstead/gallery/)
 
-The following commands install only the `svg-infographic` folder from the verified 0.12.1 release, making it possible to install the same version again.
+The following commands install only the `svg-infographic` folder from the verified 0.14.0 release, making it possible to install the same version again.
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch svg-infographic/v0.12.1 \
+git clone --depth 1 --branch svg-infographic/v0.14.0 \
   https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .agents/skills
 cp -R "$install_root/skillstead/skills/svg-infographic" .agents/skills/
@@ -215,11 +226,11 @@ There is no need to memorize the internal schema after installation. Start with 
 
 > Use svg-infographic to draw a system architecture from a user through a gateway to a service. Include a database and queue, and save a standalone SVG and 2× PNG that I can place in a document.
 
-The agent turns the natural-language request into semantic input, selects a TypePack and variant, and then runs the generator and guards. The full coverage specimen in this article was also rebuilt from a declarative case included in the package. Its input, runtime, and SVG binding are recorded in the accompanying [portable receipt](./svg-infographic-rebuild-full-specimen.en.json).
+The agent reads the request and the material, draws the figure, and checks the result. For a figure that goes on a slide, add "Also turn it into shapes I can edit in PowerPoint, using Malgun Gothic." The full coverage specimen in this article was also rebuilt from a declarative case included in the package. Its input, runtime, and SVG binding are recorded in the accompanying [portable receipt](./svg-infographic-rebuild-full-specimen.en.json).
 
 ## Related material
 
 - [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)
-- [svg-infographic 0.12.1 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.12.1)
-- [English README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.12.1/skills/svg-infographic/README.md)
+- [svg-infographic 0.14.0 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.14.0)
+- [English README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.14.0/skills/svg-infographic/README.md)
 - [Earlier article: Why Relationships and Spacing Come Before Drawing a Diagram](https://kyungseo.github.io/en/posts/draw-with-numbers-first/)

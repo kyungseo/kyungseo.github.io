@@ -10,6 +10,9 @@ toc: true
 date: 2026-08-17
 edited: false
 updates:
+  - date: "2026-12-26T18:13:58+09:00"
+    kind: update
+    summary: "0.13.0과 0.14.0에서 그림을 그리는 순서가 바뀐 점과 PowerPoint 도형으로 바꾸는 기능을 설명하고 설치·Release 링크를 갱신했습니다."
   - date: "2026-12-23T14:04:08+09:00"
     kind: update
     summary: "0.12.1에서 깨진 SVG를 성공으로 처리하던 결함을 고친 내용을 설명하고 설치·Release 링크를 갱신했습니다."
@@ -191,17 +194,25 @@ architecture primitive를 확인할 때 제가 처음 세운 목표는 16:9 한 
 
 `svg-infographic 0.12.1`부터는 원본 검사에서 멈추고, 몇 번째 줄을 어떻게 고쳐야 하는지 알려 줍니다. 닫지 않은 태그, 빠진 `xmlns`, UTF-8이 아닌 파일도 같은 방식으로 막습니다. 정상으로 보이던 SVG의 결과는 바뀌지 않습니다.
 
+## 종류를 고르는 대신 요점부터 정한다
+
+위에서 설명한 방식에는 약점이 있었습니다. TypePack 목록에서 시작하면 내용이 달라도 비슷한 상자를 늘어놓은 그림이 자주 나왔습니다. 검사를 모두 통과해도 정작 전하려는 내용은 잘 보이지 않았습니다.
+
+그래서 `svg-infographic 0.13.0`부터는 순서를 바꿨습니다. “이 내용으로 그림 그려 줘” 한 줄이면 에이전트가 자료를 읽고, 그림에서 말할 요점 하나를 정한 뒤 SVG를 직접 그립니다. 그린 뒤에는 브라우저에서 그림을 열어 상자 밖으로 나간 글자, 서로 겹친 글자, 라벨을 지나는 화살표를 찾습니다. 이런 결함이 남아 있으면 완성한 그림으로 전달하지 않습니다. TypePack과 receipt는 같은 장면을 반복해서 만들어야 할 때 전과 같이 쓸 수 있습니다.
+
+`0.14.0`에서는 완성한 그림을 PowerPoint에서 고칠 수 있는 도형으로 바꿀 수 있습니다. 상자, 선, 글상자가 따로 만들어지고, 그림 전체는 묶음 하나로 복사할 수 있습니다. 앞에서 SVG를 PowerPoint로 가져와 고치려면 Pretendard가 필요하다고 했는데, 이 방법을 쓰면 맑은 고딕처럼 그 컴퓨터에 이미 있는 글꼴을 지정할 수 있습니다. 다만 그러데이션, 무늬, 이미지가 들어 있으면 어느 부분 때문인지 알려 주고 변환을 멈춥니다.
+
 ## 직접 확인하기
 
-현재 `0.12.1`의 TypePack 결과와 presentation 예시, prompt, receipt는 [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)에서 볼 수 있습니다. Gallery는 아홉 TypePack 각각의 한국어·영어 canonical example과 선택 기준, 명령 예시, 한 화면에 맞지 않는 경계를 함께 보여 줍니다.
+현재 `0.14.0`의 TypePack 결과와 presentation 예시, prompt, receipt는 [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)에서 볼 수 있습니다. Gallery는 아홉 TypePack 각각의 한국어·영어 canonical example과 선택 기준, 명령 예시, 한 화면에 맞지 않는 경계를 함께 보여 줍니다.
 
 [![한국어로 선택한 svg-infographic Gallery의 TypePack 고르기 화면. source gate와 TypePack receipt 통과 상태, 18/18 검증 결과, approval-gate·before-after·cards-kpi-grid를 비롯한 canonical example 카드가 보입니다.](./svg-infographic-rebuild-gallery-typepack.ko.jpg)](https://kyungseo.github.io/skillstead/gallery/)
 
-같은 버전을 다시 설치할 수 있도록, 아래 명령은 검증을 마친 0.12.1 버전에서 `svg-infographic` 폴더만 가져옵니다.
+같은 버전을 다시 설치할 수 있도록, 아래 명령은 검증을 마친 0.14.0 버전에서 `svg-infographic` 폴더만 가져옵니다.
 
 ```bash
 install_root="$(mktemp -d)"
-git clone --depth 1 --branch svg-infographic/v0.12.1 \
+git clone --depth 1 --branch svg-infographic/v0.14.0 \
   https://github.com/kyungseo/skillstead.git "$install_root/skillstead"
 mkdir -p .agents/skills
 cp -R "$install_root/skillstead/skills/svg-infographic" .agents/skills/
@@ -213,11 +224,11 @@ Claude Code 프로젝트에서는 마지막 두 줄의 설치 위치를 `.claude
 
 > svg-infographic을 사용해서 사용자에서 gateway와 service로 이어지는 시스템 구조를 한국어로 그려 줘. database와 queue도 포함하고, 문서에 넣을 수 있게 standalone SVG와 2× PNG로 저장해 줘.
 
-agent가 자연어 요청을 semantic input으로 구조화하고, TypePack과 variant를 선택한 뒤 generator와 guards를 실행합니다. 이 글의 full coverage specimen도 package에 포함된 선언형 case로 다시 만들고, 그때의 입력·runtime·SVG 결속은 [portable receipt](./svg-infographic-rebuild-full-specimen.ko.json)에 함께 남겼습니다.
+에이전트가 요청과 자료를 읽고 그림을 그린 뒤 결과를 검사합니다. 슬라이드에 넣을 그림이라면 “PowerPoint에서 고칠 수 있는 도형으로도 바꿔 줘. 글꼴은 맑은 고딕으로 해 줘.”를 덧붙이면 됩니다. 이 글의 full coverage specimen도 package에 포함된 선언형 case로 다시 만들고, 그때의 입력·runtime·SVG 결속은 [portable receipt](./svg-infographic-rebuild-full-specimen.ko.json)에 함께 남겼습니다.
 
 ## 관련 자료
 
 - [svg-infographic Gallery](https://kyungseo.github.io/skillstead/gallery/)
-- [svg-infographic 0.12.1 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.12.1)
-- [한국어 README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.12.1/skills/svg-infographic/README.ko.md)
+- [svg-infographic 0.14.0 Release](https://github.com/kyungseo/skillstead/releases/tag/svg-infographic/v0.14.0)
+- [한국어 README](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.14.0/skills/svg-infographic/README.ko.md)
 - [이전 글: 다이어그램을 그리기 전에 관계와 여백부터 정하는 이유](https://kyungseo.github.io/posts/draw-with-numbers-first/)
